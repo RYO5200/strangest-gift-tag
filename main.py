@@ -22,6 +22,8 @@ def check(tag: str) -> str:
     """Return the tag unchanged, or raise if it would fail the gate."""
     if not tag.strip():
         raise ValueError("gift tag must not be only white space")
+    if tag != tag.strip() or "\n" in tag:
+        raise ValueError("gift tag must be one clean line, no padding")
     if len(tag) > MAX_CHARS:
         raise ValueError(f"gift tag is {len(tag)} chars, limit is {MAX_CHARS}")
     tag.encode("utf-8")  # gate reads UTF-8 text
